@@ -9,7 +9,6 @@ test("GET to /api/v1/status should return 200", async () => {
 const parsedUpdatedAt = new Date(responseBody.updated_at).toISOString();
 expect(responseBody.updated_at).toEqual(parsedUpdatedAt);
 
-
-
-
+const conexaoMaxima = responseBody.dependencies.database.max_connections;
+expect(conexaoMaxima).toBeGreaterThan(0);
 });
