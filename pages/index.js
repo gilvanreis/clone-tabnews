@@ -6,7 +6,7 @@ function Home() {
       </h1>
       <p style={{ color: "#B22222" }}>
         Estamos construindo um novo espaço na internet para contribuir com as
-        suas finanças Aguardem!.
+        suas finanças.
         <br /> Aguardem novidades!
       </p>
     </div>
