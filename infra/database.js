@@ -1,19 +1,20 @@
 import { Client } from "pg";
 
 async function query(queryObject) {
-  const client = new Client({
+  const client = new Client( { 
     host: process.env.POSTGRES_HOST,
     port: process.env.POSTGRES_PORT,
     user: process.env.POSTGRES_USER,
     database: process.env.POSTGRES_DB,
     password: process.env.POSTGRES_PASSWORD,
   });
-  console.log("Conectando ao banco de dados PostgreSQL com credenciais:", {
-    host: client.host,
-    port: client.port,
-    user: client.user,
-    database: client.database
-  });
+  console.log("Conectando ao banco de dados PostgreSQL com credenciais:", { 
+    host: process.env.POSTGRES_HOST,
+    port: process.env.POSTGRES_PORT,
+    user: process.env.POSTGRES_USER,
+    database: process.env.POSTGRES_DB,
+    password: process.env.POSTGRES_PASSWORD,
+});
 
   try {
     
