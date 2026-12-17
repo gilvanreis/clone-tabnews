@@ -8,11 +8,24 @@ async function query(queryObject) {
     database: process.env.POSTGRES_DB,
     password: process.env.POSTGRES_PASSWORD,
   });
+
+  try {
+    
   await client.connect();
   const result = await client.query(queryObject);
-  await client.end();
-  return result;
-}
+  
+  return result;}
+
+    catch (error) {
+      console.error("Erro ao executar a query no banco de dados:", error);
+    }
+
+    finally {
+      await client.end();
+    }
+
+  }
+
 
 export default {
   query: query,

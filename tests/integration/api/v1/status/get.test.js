@@ -10,5 +10,11 @@ const parsedUpdatedAt = new Date(responseBody.updated_at).toISOString();
 expect(responseBody.updated_at).toEqual(parsedUpdatedAt);
 
 const conexaoMaxima = responseBody.dependencies.database.max_connections;
-expect(conexaoMaxima).toBeGreaterThan(0);
+expect(conexaoMaxima).toBe(100);
+
+const conexaoAberta = responseBody.dependencies.database.opened_connections;
+expect(conexaoAberta).toBe(1);
+
+const versaoBanco = responseBody.dependencies.database.version;
+expect(versaoBanco).toBe(16);
 });
