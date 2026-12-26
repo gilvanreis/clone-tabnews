@@ -3,7 +3,7 @@ import { Client } from "pg";
 async function query(queryObject) {
 let client;
   try {
-  client = await getClient();
+  client = await getNewClient();
   const result = await client.query(queryObject);
   return result;}
   catch (error) {
@@ -15,7 +15,7 @@ let client;
     }
   }
 
-  async function getClient() {
+  async function getNewClient() {
       const client = new Client( { 
     host: process.env.POSTGRES_HOST,
     port: process.env.POSTGRES_PORT,
@@ -29,7 +29,7 @@ let client;
 }
 export default {
   query,
-  getClient,
+  getNewClient,
 };
  let number_call = 0;
 function getSSLValue() {
