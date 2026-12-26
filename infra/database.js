@@ -32,7 +32,7 @@ function getSSLValue() {
     return {
       ca: process.env.POSTGRES_CA,
     };}
-    console.log("Varievel de ambiente: " +  process.env.NODE_ENV);
+    console.log("Varievel de ambiente: "+ Math.floor(Math.random() * 5) + 1 + process.env.NODE_ENV);
   
     return process.env.Node_ENV === "production" ? true : false;
   }
