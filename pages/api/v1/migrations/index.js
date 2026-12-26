@@ -13,32 +13,30 @@ export default async function migrations(request, response) {
     },
   };
 
-  if (request.method === "POST") {
+   if (request.method === "GET") {
     try {
-  const migrations = await migrationRunner({
-        ...commonConfig,
-        dryRun: false,
-      });
- return response.status(200).json(migrations);
-} catch (error) {
-      console.error("Erro ao executar as migrações (POST):", error);
-      return response.status(500).json({ error: error.message });
-    }
-  }
-
-  if (request.method === "GET") {
-    try {
-      const migrations = await migrationRunner({
+      const pendingmigrations = await migrationRunner({
         ...commonConfig,
         dryRun: true,
       });
-      return response.status(200).json(migrations);
+      return response.status(200).json(pendingmigrations);
     } catch (error) {
       console.error("Erro ao executar as migrações (GET):", error);
       return response.status(500).json({ error: error.message });
     }
   }
-
+  if (request.method === "POST") {
+    try {
+  const migratedmigrations =  migrationRunner({
+        ...commonConfig,
+        dryRun: false,
+      });
+ return response.status(200).json(migratedmigrations);
+} catch (error) {
+      console.error("Erro ao executar as migrações (POST):", error);
+      return response.status(500).json({ error: error.message });
+    }
+  }
   return response.status(405).json({ error: "Method Not Allowed" });
 }
 

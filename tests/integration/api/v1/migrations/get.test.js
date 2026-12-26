@@ -14,5 +14,5 @@ test("GET to /api/v1/migrations should return 200", async () => {
 
 const responseBody = await response.json();
 expect(Array.isArray(responseBody)).toBe(true);
-expect(responseBody.length).toBeGreaterThanOrEqual(0);
+//expect(responseBody.length).toBeGreaterThanOrEqual(0);
 });
