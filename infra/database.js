@@ -34,5 +34,5 @@ function getSSLValue() {
     };}
     console.log("Varievel de ambiente: "+ Math.floor(Math.random() * 5) + 1 + process.env.NODE_ENV);
   
-    return process.env.Node_ENV === "production" ? true : false;
+    return process.env.NODE_ENV === "production" ? true : false;
   }
