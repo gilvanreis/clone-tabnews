@@ -1,9 +1,11 @@
 import { runner as migrationRunner } from "node-pg-migrate";
 import { join } from "path";
+import database from "infra/database.js";
 
 export default async function migrations(request, response) {
+  const dbClient = await database.getClient();
   const commonConfig = {
-    databaseUrl: process.env.DATABASE_URL,
+    dbClient: dbClient,
     dir: join("infra", "migrations"),
     direction: "up",
     verbose: true,
@@ -18,7 +20,9 @@ export default async function migrations(request, response) {
       const pendingmigrations = await migrationRunner({
         ...commonConfig,
         dryRun: true,
+        nolock: true,
       });
+      //await dbClient.end();
       return response.status(200).json(pendingmigrations);
     } catch (error) {
       console.error("Erro ao executar as migrações (GET):", error);
@@ -30,7 +34,9 @@ export default async function migrations(request, response) {
   const migratedmigrations =  migrationRunner({
         ...commonConfig,
         dryRun: false,
+         noLock: true,
       });
+      //await dbClient.end();
  return response.status(200).json(migratedmigrations);
 } catch (error) {
       console.error("Erro ao executar as migrações (POST):", error);

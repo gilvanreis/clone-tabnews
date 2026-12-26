@@ -1,17 +1,9 @@
 import { Client } from "pg";
 
 async function query(queryObject) {
-  const client = new Client( { 
-    host: process.env.POSTGRES_HOST,
-    port: process.env.POSTGRES_PORT,
-    user: process.env.POSTGRES_USER,
-    database: process.env.POSTGRES_DB,
-    password: process.env.POSTGRES_PASSWORD,
-    ssl: getSSLValue(),
-  });
-
+let client;
   try {
-  await client.connect();
+  client = await getClient();
   const result = await client.query(queryObject);
   return result;}
   catch (error) {
@@ -23,16 +15,31 @@ async function query(queryObject) {
     }
   }
 
+  async function getClient() {
+      const client = new Client( { 
+    host: process.env.POSTGRES_HOST,
+    port: process.env.POSTGRES_PORT,
+    user: process.env.POSTGRES_USER,
+    database: process.env.POSTGRES_DB,
+    password: process.env.POSTGRES_PASSWORD,
+    ssl: getSSLValue(),
+  });
+  await client.connect();
+  return client;
+}
 export default {
-  query: query,
+  query,
+  getClient,
 };
-
+ let number_call = 0;
 function getSSLValue() {
   if (process.env.POSTGRES_CA) {
     return {
       ca: process.env.POSTGRES_CA,
     };}
-    console.log("Varievel de ambiente: "+ Math.floor(Math.random() * 5) + 1 + process.env.NODE_ENV);
+   
+    number_call = number_call + 1;
+    console.log("Varievel de ambiente: "+ process.env.NODE_ENV + " running in production: " + number_call + " times");
   
     return process.env.NODE_ENV === "production" ? true : false;
   }
